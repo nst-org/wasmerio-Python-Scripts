@@ -7,15 +7,19 @@ def calculate_network_info(ip_address, subnet_mask):
     network_address = network.network_address
     broadcast_address = network.broadcast_address
     total_hosts = network.num_addresses
-    usable_hosts = max(total_hosts - 2, 0)
-    first_usable_host = network_address + 1 if usable_hosts > 0 else None
-    last_usable_host = broadcast_address - 1 if usable_hosts > 0 else None
-
+    if network.prefixlen == 31:
+        usable_hosts = total_hosts
+        first_usable_host = network_address
+        last_usable_host = broadcast_address
+    else:
+        usable_hosts = max(total_hosts - 2, 0)
+        first_usable_host = network_address + 1 if usable_hosts > 0 else None
+        last_usable_host = broadcast_address - 1 if usable_hosts > 0 else None
     results = {
         "IP Address": ip_address,
         "Subnet Mask": subnet_mask,
         "Network Address": str(network_address),
-        "Broadcast Address": str(broadcast_address),
+        "Broadcast Address": "N/A (point-to-point /31)" if network.prefixlen == 31 else str(broadcast_address),
         "Range of IP addresses": f"{network_address} - {broadcast_address}",
         "Usable Host IP Range": (
             f"{first_usable_host} - {last_usable_host}" if usable_hosts > 0 else "N/A"
