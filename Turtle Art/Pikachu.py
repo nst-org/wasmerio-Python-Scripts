@@ -17,6 +17,7 @@ class Draw_Pikachu:
         t.ondrag(setup)
 
     def meme(self, x, y):
+        """Move the turtle without drawing a line."""
         self.t.penup()
         self.t.goto(x, y)
         self.t.pendown()
