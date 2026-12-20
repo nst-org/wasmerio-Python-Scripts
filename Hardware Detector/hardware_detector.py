@@ -71,6 +71,7 @@ class HardwareDetector:
             print("\nMonitoring stopped.")
 
 
-# Run the continuous monitor
-hardware = HardwareDetector()
-hardware.monitor_resources(interval=0.5)
+if __name__ == "__main__":
+    # Run the continuous monitor
+    hardware = HardwareDetector()
+    hardware.monitor_resources(interval=0.5)
