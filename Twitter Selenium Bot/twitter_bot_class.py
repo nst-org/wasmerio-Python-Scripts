@@ -40,6 +40,8 @@ class TwitterBot:
         searches for the provided query string
     like_tweets(cycles: int)
         loops over number of cycles provided, scrolls the page down and likes the available tweets on the page in each loop pass
+    post_tweets(tweetBody)
+        posts the provided text as a tweet
     """
     
 
