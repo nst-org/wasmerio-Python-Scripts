@@ -1,3 +1,15 @@
+# PizzaTest.py - tests for the Pizza Order project.
+#
+# What it does:
+#   Runs order.py and pizzaReceipt.py with sample input, then compares
+#   the output with the expected output.
+#
+# How to run (from inside the "Pizza Order" folder):
+#   python3 PizzaTest.py
+#
+# How to read the results:
+#   "Test N Passed" means the output matched what was expected.
+#   "Test N Failed" means the output was different.
 import subprocess
 
 
