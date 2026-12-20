@@ -56,7 +56,7 @@ git clone https://github.com/your-repo/face-reaction.git
 
 Run the Python script:
 
-python face_reaction.py
+python app.py
 
 
 ## Custom Emoji Support
