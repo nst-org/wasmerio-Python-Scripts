@@ -30,7 +30,7 @@ def get_folder(ext, directory):
 # Start moving files based on their extensions
 def start(directory):
     for filename in os.listdir():
-        if filename != __file__ and filename[0] != '.' and '.' in filename:
+        if os.path.isfile(filename) and filename != __file__ and filename[0] != '.' and '.' in filename:
             ext = os.path.basename(filename).split('.')[-1]
             folder = get_folder(ext, directory)
             if not os.path.isfile(os.path.join(folder, filename)):
