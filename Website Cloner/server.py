@@ -1,7 +1,7 @@
-import cgi
 import http.server
 import socketserver
 import os
+from urllib.parse import parse_qs
 from pywebcopy import save_webpage
 
 class RequestHandler(http.server.SimpleHTTPRequestHandler):
@@ -18,7 +18,7 @@ class RequestHandler(http.server.SimpleHTTPRequestHandler):
         post_data = self.rfile.read(content_length).decode("utf-8")
 
         # Parse the URL from the form submission
-        form = cgi.parse_qs(post_data)
+        form = parse_qs(post_data)
         url = form.get("submitButton", [""])[0]
 
         if not url:
