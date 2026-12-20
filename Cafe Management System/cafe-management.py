@@ -19,15 +19,17 @@ class cafe_management():
                 self.pizza_price = 150
                 self.fries_price = 80
                 self.pepsi_price = 80
-                
+
                 if self.tea_item.get() != "":
                         self.tea_cost = self.tea_price * int(self.tea_item.get())
                 else:
                         self.tea_cost = 0
+
                 if self.coffee_item.get() != "":
                         self.coffee_cost = self.coffee_price * int(self.coffee_item.get())
                 else:
                         self.coffee_cost = 0
+
                 if self.sandwitch_item.get() != "":
                                 self.sandwitch_cost = self.sandwitch_price * int(self.sandwitch_item.get())
                 else:
@@ -54,13 +56,13 @@ class cafe_management():
                         self.pepsi_cost = 0
 
 
-                self.Total_Bill = self.pepsi_cost + self.fries_cost + self.pizza_cost +  self.burger_cost + self.cake_cost + self.sandwitch_cost + self.coffee_cost + self.tea_cost 
+                self.total_amount = self.pepsi_cost + self.fries_cost + self.pizza_cost + self.burger_cost + self.cake_cost + self.sandwitch_cost + self.coffee_cost + self.tea_cost
                 
                 if self.items_cost != "":
                         self.items_cost.delete(0,END)
-                        self.items_cost.insert(END,self.Total_Bill)
+                        self.items_cost.insert(END,self.total_amount)
                 else:
-                        self.items_cost.insert(END,self.Total_Bill)
+                        self.items_cost.insert(END,self.total_amount)
                 if self.service_cost != "":
                         self.service_cost.delete(0,END)
                         self.service_cost.insert(END,10.0)
@@ -396,5 +398,3 @@ class cafe_management():
 if __name__ == '__main__':
             cafe_management()
     
-
-
